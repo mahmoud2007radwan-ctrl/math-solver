@@ -1,18 +1,48 @@
-## Getting Started
+# MathSolver — Geometry Library in Java
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+A small, cleanly structured Java library for geometric shapes. It separates models, interfaces and exceptions into their own packages, and validates every dimension before it is used.
 
-## Folder Structure
+## What it does
 
-The workspace contains two folders by default, where:
+- **Circle**: radius, area, circumference
+- **Rectangle**: length, width, area, perimeter, diagonal
+- Every shape validates its dimensions and throws `InvalidDimensionException` for invalid values (for example a zero or negative radius)
+- `App.java` is a demo that builds a circle and a rectangle and prints their properties
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+## Design
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+| Package | Contents |
+|---|---|
+| `geometry.models` | `Shape` (abstract base class), `Circle`, `Rectangle` |
+| `geometry.interfaces` | `TwoDimensionalShape` (area, perimeter) and `ThreeDimensionalShape` (volume, surface area), ready for 3D shapes |
+| `geometry.exceptions` | `InvalidDimensionException` |
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+## Run
 
-## Dependency Management
+Requires JDK 11 or newer.
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+```bash
+javac -d bin $(find src -name "*.java")
+java -cp bin App
+```
+
+On Windows (PowerShell):
+
+```powershell
+javac -d bin (Get-ChildItem -Recurse src -Filter *.java).FullName
+java -cp bin App
+```
+
+Or open the folder in VS Code with the Java extension and press **Run** on `App.java`.
+
+## Structure
+
+```
+src/
+├── App.java
+└── geometry/
+    ├── exceptions/InvalidDimensionException.java
+    ├── interfaces/TwoDimensionalShape.java
+    ├── interfaces/ThreeDimensionalShape.java
+    └── models/Shape.java, Circle.java, Rectangle.java
+```
